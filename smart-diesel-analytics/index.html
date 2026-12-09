@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Diesel Analytics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Smart Diesel Analytics</h1>
+  <p>Log each fill-up. See what your diesel costs, how far a litre takes you, and which fills look wrong.</p>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<section>
+  <h2>Add a fill-up</h2>
+  <div class="panel">
+    <form id="f">
+      <label>Date<input type="date" id="date" required></label>
+      <label>Litres filled<input type="number" id="litres" min="0.1" step="0.01" required></label>
+      <label>Price per litre (₹)<input type="number" id="price" min="0.01" step="0.01" required></label>
+      <label>Odometer (km)<input type="number" id="odo" min="0" step="1" required></label>
+      <button type="submit">Save fill-up</button>
+    </form>
+    <p class="err" id="err" role="alert"></p>
+    <p style="color:var(--mute);margin:0;font-size:.9rem">Fill the tank each time. Mileage is measured from one fill to the next.</p>
+    <div class="row">
+      <button class="ghost" id="demo" type="button">Load sample data</button>
+      <button class="ghost" id="clear" type="button">Clear all</button>
+      <button class="ghost" id="csv" type="button">Copy as CSV</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Mileage per fill (km/L)</h2>
+  <div class="panel" id="chart"></div>
+</section>
+
+<section>
+  <h2>Fill-up log</h2>
+  <div class="panel scroll" id="log"></div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
